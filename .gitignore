@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 测试与工具缓存
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 本地生成的查看产物
+artifacts/
+
+# 本地配置
+.env
+
+# 构建产物
+build/
+dist/
