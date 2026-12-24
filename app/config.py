@@ -7,7 +7,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """应用配置，可通过环境变量（前缀 DOUBAN_TOP10_）或 .env 文件覆盖。"""
+    """应用配置，可通过环境变量（前缀 DOUBAN_TOP10_）或 .env 文件覆盖dddddddddddddsadasdadasdasdasda。"""
 
     model_config = SettingsConfigDict(
         env_prefix="DOUBAN_TOP10_",

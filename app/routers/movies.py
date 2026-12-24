@@ -2,17 +2,28 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, HTTPException, Query
 
-from app.constants import TOP_LIMIT
-from app.dependencies import MovieServiceDep
-from app.schemas import TopMoviesResponse
+from app.constants import TOP100_LIMIT, TOP_LIMIT
+from app.dependencies import MovieServiceDep, Top100ServiceDep
+from app.releases import normalize_year_range
+from app.schemas import Top100MoviesResponse, TopMoviesResponse
 
 router = APIRouter(prefix="/movies", tags=["movies"])
 
 LimitQuery = Annotated[
     int,
     Query(ge=1, le=TOP_LIMIT, description="返回条数（1-10），默认 10"),
+]
+Top100LimitQuery = Annotated[
+    int,
+    Query(ge=1, le=TOP100_LIMIT, description="返回条数（1-100），默认 100"),
+]
+YearQuery = Annotated[
+    str | None,
+    Query(
+        description="年份范围，支持单年（如 2026）或区间（如 2025-2026），默认为当前年份",
+    ),
 ]
 RefreshQuery = Annotated[
     bool,
@@ -49,3 +60,29 @@ async def get_top10_movies(
     refresh: RefreshQuery = False,
 ) -> TopMoviesResponse:
     return await service.get_top(limit=TOP_LIMIT, refresh=refresh)
+
+
+@router.get(
+    "/top100",
+    response_model=Top100MoviesResponse,
+    summary="获取豆瓣新片 Top 100 评分排行",
+    description=(
+        "通过豆瓣选电影接口分页抓取指定年份电影，按评分降序返回最多 100 部影片。"
+        "内置按年份范围的内存 TTL 缓存、并发合并与旧缓存兜底。"
+    ),
+    responses={
+        **_UPSTREAM_ERROR_RESPONSE,
+        400: {"description": "year 参数格式不合法"},
+    },
+)
+async def get_top100_movies(
+    service: Top100ServiceDep,
+    limit: Top100LimitQuery = TOP100_LIMIT,
+    year: YearQuery = None,
+    refresh: RefreshQuery = False,
+) -> Top100MoviesResponse:
+    try:
+        normalized = normalize_year_range(year)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return await service.get_top100(year_range=normalized, limit=limit, refresh=refresh)
