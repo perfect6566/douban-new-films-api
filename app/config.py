@@ -7,7 +7,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """应用配置，可通过环境变量（前缀 DOUBAN_TOP10_）或 .env 文件覆盖dddddddddddddsadasdadasdasdasda。"""
+    """应用配置，可通过环境变量（前缀 DOUBAN_TOP10_）或 .env 文件覆盖。"""
 
     model_config = SettingsConfigDict(
         env_prefix="DOUBAN_TOP10_",
@@ -16,7 +16,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "Douban Top 10 API"
+    app_name: str = "豆瓣新片速递 API"
     api_prefix: str = "/api/v1"
     debug: bool = False
     cors_origins: list[str] = Field(default_factory=list)

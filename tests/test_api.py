@@ -147,7 +147,7 @@ def test_healthz_and_root_info() -> None:
     assert health.json() == {"status": "ok"}
     assert root.status_code == 200
     assert root.json() == {
-        "name": "Douban Top 10 API",
+        "name": "豆瓣新片速递 API",
         "version": "0.1.0",
         "docs": "/docs",
         "top10": "/api/v1/movies/top10",
@@ -168,7 +168,7 @@ def test_openapi_documents_movie_endpoints() -> None:
 
     assert response.status_code == 200
     schema = response.json()
-    assert schema["info"]["title"] == "Douban Top 10 API"
+    assert schema["info"]["title"] == "豆瓣新片速递 API"
     assert "/api/v1/movies/top" in schema["paths"]
     assert "/api/v1/movies/top10" in schema["paths"]
     assert "Movie" in schema["components"]["schemas"]

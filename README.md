@@ -1,4 +1,4 @@
-# 豆瓣新片榜 Top 10 API demo
+# 豆瓣新片速递 API
 
 抓取豆瓣电影排行榜中的 **「豆瓣新片榜」**（最新电影评分榜），提供 JSON API。
 内置内存缓存、并发请求合并、重试与旧缓存兜底，开箱即用。
@@ -212,7 +212,7 @@ Invoke-RestMethod "http://127.0.0.1:8000/api/v1/movies/top10" | ConvertTo-Json -
 
 | 环境变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `DOUBAN_TOP10_APP_NAME` | `Douban Top 10 API` | 服务名称（显示在 OpenAPI 文档中） |
+| `DOUBAN_TOP10_APP_NAME` | `豆瓣新片速递 API` | 服务名称（显示在 OpenAPI 文档中） |
 | `DOUBAN_TOP10_API_PREFIX` | `/api/v1` | API 路由前缀 |
 | `DOUBAN_TOP10_DEBUG` | `false` | FastAPI 调试模式 |
 | `DOUBAN_TOP10_CORS_ORIGINS` | `[]` | 允许跨域的来源，JSON 数组格式；留空则不启用 CORS |
